@@ -113,13 +113,23 @@ def main(args):
 # ENTRY POINT
 if __name__ == "__main__":
 
+    import argparse
+
     parser = argparse.ArgumentParser()
 
     parser.add_argument("--kafka-bootstrap", default="kafka:9092")
     parser.add_argument("--topic", default="transactions-bancaires")
     parser.add_argument("--starting-offsets", default="earliest")
-    parser.add_argument("--hdfs-path", default="hdfs://namenode:9000/user/streaming/fraudes")
-    parser.add_argument("--checkpoint-path", default="hdfs://namenode:9000/user/streaming/checkpoints/fraudes")
+
+    parser.add_argument(
+        "--hdfs-path",
+        default="hdfs://namenode:9000/datawarehouse/fraudes_detectees/processed"
+    )
+
+    parser.add_argument(
+        "--checkpoint-path",
+        default="hdfs://namenode:9000/datawarehouse/fraudes_detectees/checkpoints"
+    )
 
     args = parser.parse_args()
 
