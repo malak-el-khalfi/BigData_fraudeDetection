@@ -83,24 +83,5 @@ cd ../spark-consumer
 python fraud_detection.py
 ```
 
-Par défaut, le consommateur se connecte à `kafka:9092`, lit le topic `transactions-bancaires`, et écrit les données frauduleuses sur HDFS via `hdfs://namenode:9000/user/streaming/fraudes_detectees`.
 
-## Configuration importante
 
-- Le producteur envoie les messages sur `localhost:29092`.
-- Spark lit Kafka depuis `kafka:9092` dans le réseau Docker.
-- Les chemins HDFS sont configurés par défaut dans `spark-consumer/fraud_detection.py`.
-
-## Notes
-
-- Si `archive.zip` est présent à la racine du projet, il sera utilisé en priorité pour charger le dataset.
-- Si le dataset n'est pas trouvé localement, la récupération est tentée via Kaggle.
-- Le calcul de `fraud_score` attribue un score 3 aux transactions labellisées frauduleuses, plus 1 si le montant dépasse 5000.
-- Les alertes sont catégorisées en `HIGH`, `MEDIUM` ou `LOW`.
-
-## Améliorations possibles
-
-- Ajouter une gestion plus complète des erreurs Kafka/HDFS.
-- Enrichir le modèle de scoring avec des règles supplémentaires.
-- Sauvegarder les résultats dans Hive ou PostgreSQL pour analyse.
-- Ajouter une interface de visualisation ou un tableau de bord.
