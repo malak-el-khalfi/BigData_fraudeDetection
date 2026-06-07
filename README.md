@@ -83,7 +83,7 @@ cd ../spark-consumer
 python fraud_detection.py
 ```
 
-Par défaut, le consommateur se connecte à `kafka:9092`, lit le topic `transactions-bancaires`, et écrit les données frauduleuses sur HDFS via `hdfs://namenode:9000/user/streaming/fraudes`.
+Par défaut, le consommateur se connecte à `kafka:9092`, lit le topic `transactions-bancaires`, et écrit les données frauduleuses sur HDFS via `hdfs://namenode:9000/user/streaming/fraudes_detectees`.
 
 ## Configuration importante
 
