@@ -9,4 +9,4 @@ CREATE EXTERNAL TABLE IF NOT EXISTS alertes_fraudes (
     reason STRING
 )
 STORED AS PARQUET
-LOCATION '/user/streaming/fraudes';
+LOCATION 'hdfs://namenode:9000/user/streaming/fraudes';

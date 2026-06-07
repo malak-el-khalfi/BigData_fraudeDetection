@@ -222,7 +222,7 @@ services:
         -Djavax.jdo.option.ConnectionPassword=admin123
     volumes:
       - hive-warehouse:/opt/hive/data/warehouse
-      - ./postgres-driver/postgresql-42.7.3.jar:/opt/hive/lib/postgres.jar
+      - ../postgres-driver/postgresql-42.7.3.jar:/opt/hive/lib/postgres.jar 
     ports:
       - "9083:9083"   # Thrift Metastore
     networks:
